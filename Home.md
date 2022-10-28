@@ -3,7 +3,7 @@ Welcome to the cmput404-Group-Project wiki!
 # API DOCUMENTATION
 
 ## HOST 
-localhost
+localhost:8000
 
 ## AUTHORS
 method types: GET
