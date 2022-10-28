@@ -5,6 +5,9 @@ Welcome to the cmput404-Group-Project wiki!
 ## HOST 
 localhost:8000
 
+## CORS WHITELIST
+localhost:3000 (react front end application)
+
 ## AUTHORS
 method types: GET
 URL: : backendapi/authors/
