@@ -1,57 +1,308 @@
 Welcome to the cmput404-Group-Project wiki!
 
-# API DOCUMENTATION
+# API Reference
 
-## HOST 
-localhost:8000
+#### Library needed
 
-## CORS WHITELIST
-localhost:3000 (react front end application)
+```
+  pip -install -r requirements.txt
+```
+## Host
 
-## AUTHORS
-method types: GET <br/>
-URL: : backendapi/authors/
+Backend : https://cmput404team18-backend.herokuapp.com
 
+## Authentication (local)
 
-
-## AUTHOR
-method types: GET and POST <br/>
-URL: :'backendapi/authors/<author_id>' <br/>
-
-GET : retrieve AUTHOR_ID’s profile <br/>
-POST: update AUTHOR_ID’s profile<br/>
+**POST** URL: /backendapi/auth/register/
 
 
+  Register an now user, sample schema:
+```
 
-## LOGIN
-url : backendapi/auth/login
+                    Eg. {
+                        # the user name of the author(required)
+                        "username":"Lara Croft",
+                        # the password the author(required, min length 8)
+                        "password":"abcd1234",
+                        # the display name of the author(required)
+                        "displayName":"Lara Croft",
+                        # the email address of the author(required)
+                        "email":"Lara@gmail.com",
+                        # the github name of the author(optional)
+                        "githubName":"LaraCroft"
+                        }
 
-## REGISTER
-url : backendapi/auth/register
+```
+Register an now user, a JWT token will be return this is use for local Authizaion sample Response:
+
+                    Eg. {
+                        "user":{
+                             "id": "745f172c-1a65-41c1-af4e-72bfb47a3f91",
+                             "username": "Lara Croft",
+                             "displayName": "Lara Croft",
+                             "url": "https://cmput404team18-backend.herokuapp.com/backendapi/authors/745f172c-1a65-41c1-af4e-72bfb47a3f91",
+                             "profileImage": "https://cdn.pixabay.com/photo/2017/07/18/23/23/user-2517433_1280.png",
+                             "is_active": true,
+                             "created": "2022-12-03T04:43:59.693624Z",
+                             "email": "Lara@gmail.com"`
+                        },
+                        "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTY3MTc3MDYzOSwiaWF0IjoxNjcwMDQyNjM5LCJqdGkiOiIyMjk5YzYwZDYxN2I0ZWJmYWRhYzE0ZDA0NDYwNjkzMSIsInVzZXJfaWQiOiI3NDVmMTcyYy0xYTY1LTQxYzEtYWY0ZS03MmJmYjQ3YTNmOTEifQ.zuprVvaIscjhHEJARDfiJ0jeeZW19l3POGjTj43DYvM",
+                         "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjcxNzcwNjM5LCJpYXQiOjE2NzAwNDI2MzksImp0aSI6ImRhZGMxODc1ZWQ4NDRhN2RiNmM1ODc0NmFlY2U0NTM1IiwidXNlcl9pZCI6Ijc0NWYxNzJjLTFhNjUtNDFjMS1hZjRlLTcyYmZiNDdhM2Y5MSJ9.K4sYasaZYAjVmUnHdBVFPsHQlUrP5pTBb4NKiZmqcvA"
+                         }
+
+**POST** URL: /backendapi/auth/login/
 
 
-## POST
-methods: GET , POST, DELETE, PUT<br/>
-url : backendapi/authors/<author_id>/posts/<post_id><br/>
+  login an current user a JTTW token will also reponse after login, sample schema:
+```
 
-GET: get the public post whose id is post_id<br/>
-POST: update the post whose id is post_id(must be authenticated)<br/>
-DELETE: remove the post whose id is post_id<br/>
-PUT: create a post where its id is post_id<br/>
+                    Eg. {
+                        # the user name of the author(required)
+                        "username":"Lara Croft",
+                        # the password the author(required, min length 8)
+                        "password":"abcd1234",
+                        }
 
-
-
-
-
-## LIKES
-
-url : 'backendapi/authors/<author_id>/inbox'<br/>
-POST : send a like object to author_id<br/>
-
-url : backendapi/authors/<author_id>/posts/<post_id>/likes<br/>
-GET : a list of likes from other authors on author_id post post_id<br/>
-
-url : 'backendapi/authors/<author_id>/posts/<post_id>/comments/<comment_id>/likes<br/>
-GET: a list of likes from other authors on author_id's post post_id comment comment_id<br/>
+```
 
 
+## Authors
+
+**GET** URL: /backendapi/authors
+
+To get all authors list.
+```authors
+  
+```
+
+## Single Author
+
+**GET** URL: /backendapi/authors/{author_id}
+
+To get the author {author_uuid}’s profile details.
+```author
+  
+```
+
+**POST** URL: /backendapi/authors/{author_id}
+
+Update the author’s profile details.
+```
+  
+
+                    Eg. {
+                        # the display name of the author
+                        "displayName":"Lara Croft",
+                        # url to the authors profile
+                        "url":"https://cmput404team18-backend.herokuapp.com/backendapi/authors/745f172c-1a65-41c1-af4e-72bfb47a3f91",
+                        # HATEOS url for Github API
+                        "github": "http://github.com/LaraCroft",
+                        # Image from a public domain
+                        "profileImage": "https://cdn.pixabay.com/photo/2017/07/18/23/23/user-2517433_1280.png"
+                        }
+
+```
+
+## Posts
+
+**GET** URL: /backendapi/authors/posts/
+
+To get all public posts that are listed.
+```posts
+  
+```
+**GET** URL: /backendapi/authors/{author_id}/posts/
+
+To get all posts of the author {author_id}.
+```posts
+  
+```
+
+**POST** URL: /backendapi/authors/{author_id}/posts/
+
+To create a new post, with a new UUID, sample schema:
+```
+  
+
+                            Eg.    {
+                                        "type": "post",
+                                        "title": "Sample Team 18 Post",
+                                        "description": "sample post",
+                                        "content": "this is a sample conent",
+                                        "Categories": "",
+                                        "contentType": "text/plain",
+                                        "textType": "text/plain",
+                                        "count": 0,
+                                        "published": "2022-12-03T04:43:59.693624Z",
+                                        "visibility": "PUBLIC",
+                                        "unlisted": false,
+                                    }
+
+```
+
+**GET** URL: /backendapi/authors/{author_id}/posts/{post_id}
+
+GET get the public post whose id is {post_id}
+```posts
+  
+```
+
+**POST** URL: /backendapi/authors/{author_id}/posts/{post_id}
+
+update the post whose id is {post_id} (must be authenticated)
+```posts
+  
+```
+
+**DELETE** URL: /backendapi/authors/{author_id}/posts/{post_id}
+
+remove the post whose id is {post_id}
+```posts
+  
+```
+
+**PUT** URL: //service/authors/{author_id}/posts/{post_id}
+
+edit a post where its id is {post_id}
+```
+  
+```
+
+
+## Image Posts(Not implement yet)
+
+**GET** URL: //backend/authors/{author_id}/posts/{post_id}/image
+
+To get image of a post {post_id}. If no image file associate with, return 404. If so, display the image
+```
+```
+
+## Comments
+
+**GET** URL: /backendapi/authors/{author_id}/posts/{post_id}/comments
+
+To get comments of a post {post_id}.
+```
+
+ Eg.     {
+            "type":"comments",
+            "page": 1,
+            "size": 1,
+            "post": "a8a6e50b-4073-4a61-87f8-0da8c5e0ff03",
+            "id": "a8a6e50b-4073-4a61-87f8-0da8c5e0ff03/comments",
+            "comments":[
+                {
+                  "id": "c1fb7233-9036-463d-9f95-45af70a72aeb",
+                  "url_id": "https://cmput404team18-backend.herokuapp.com/backendapi/authors/b947d4f2-6dfe-4a47-a4c8-0b1dca28cce9/posts/a8a6e50b-4073-4a61-87f8-0da8c5e0ff03/comments/c1fb7233-9036-463d-9f95-45af70a72aeb",
+                  "comment": "Old english is hard",
+                  "contentType": "text/plain",
+                  "published": "2022-12-01T20:54:28.374880Z",
+                  "updated": "2022-12-01T20:54:28.375161Z",
+                  "post": "a8a6e50b-4073-4a61-87f8-0da8c5e0ff03",
+                  "author": "38ad7de4-543c-422d-9a68-16fd32e1d9f7"
+               } 
+             ]
+          }
+
+```
+
+**POST** URL: /backendapi/authors/{author_id}/posts/{post_id}/comments
+
+To create comments of a post {post_id}.
+```
+  
+                          Eg. {
+                                        "type": "comment",
+                                        "comment": "comment content",
+                                        "contentType":"text/plain"
+                                    }
+```
+
+## Likes
+
+**GET** URL: /backendapi/authors/{author_id}/posts/{post_id}/likes
+
+To get list of object of a post {post_id}
+```
+  
+  
+   Eg.     {
+            "type":"likes",
+            "items":[
+                        {
+                        "@context": "https://www.w3.org/ns/activitystreams",
+                        "summary": "Lara Croft Likes your post",         
+                        "type": "Like",
+                        "author":{
+                            "type":"author",
+                            "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                            "host":"http://127.0.0.1:5454/",
+                            "displayName":"Lara Croft",
+                            "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                            "github":"http://github.com/laracroft",
+                            "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+                        },
+                        "object":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+                        }
+                    ]
+          }
+```
+
+## Liked
+
+**GET** URL: /backendapi/authors/{author_id}/liked
+
+To get list of object of a author{author_id} liked
+```
+  
+  
+  Eg.     {
+            "type":"liked",
+            "items":[
+                        {
+                        "@context": "https://www.w3.org/ns/activitystreams",
+                        "summary": "Lara Croft Likes your post",         
+                        "type": "Like",
+                        "author":{
+                            "type":"author",
+                            "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                            "host":"http://127.0.0.1:5454/",
+                            "displayName":"Lara Croft",
+                            "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                            "github":"http://github.com/laracroft",
+                            "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+                        },
+                        "object":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+                        }
+                    ]
+          }
+```
+## Inbox
+
+**GET** URL: /backendapi/authors/{author_id}/inbox
+
+To get list of objects that send to a author's inbox
+```
+  
+{
+    "type": "inbox",
+    "author": "https://cmput404team18-backend.herokuapp.com/backendapi/authors/b947d4f2-6dfe-4a47-a4c8-0b1dca28cce9",
+    "items": [
+        {
+            "id": "bf049da5-009b-43b7-b453-a2319773764b",
+            "type": "comment",
+            "author": "https://cmput404team18-backend.herokuapp.com/backendapi/authors/38ad7de4-543c-422d-9a68-16fd32e1d9f7",
+            "url_id": "https://cmput404team18-backend.herokuapp.com/backendapi/authors/b947d4f2-6dfe-4a47-a4c8-0b1dca28cce9/posts/7b23f5b4-1460-438d-96f4-237ff4ce4ad1/comments/bf049da5-009b-43b7-b453-a2319773764b",
+            "comment": "New comments for inbox create test",
+            "published": "2022-12-02T05:50:35.524268Z",
+            "contentType": "text/plain"
+        }
+    ]
+}
+```
+**POST** URL: /backendapi/authors/{author_id}/inbox
+
+send posts, comments, likes, friend request to inbox
+```
+   
+```
