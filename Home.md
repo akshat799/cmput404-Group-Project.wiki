@@ -125,14 +125,11 @@ To create a new post, with a new UUID, sample schema:
   
 
                             Eg.    {
-                                        "type": "post",
                                         "title": "Sample Team 18 Post",
                                         "description": "sample post",
                                         "content": "this is a sample conent",
-                                        "Categories": "",
+                                        "categories": ["web","tutorial"],
                                         "contentType": "text/plain",
-                                        "count": 0,
-                                        "published": "2022-12-03T04:43:59.693624Z",
                                         "visibility": "PUBLIC",
                                         "unlisted": false,
                                     }
