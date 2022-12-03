@@ -131,7 +131,6 @@ To create a new post, with a new UUID, sample schema:
                                         "content": "this is a sample conent",
                                         "Categories": "",
                                         "contentType": "text/plain",
-                                        "textType": "text/plain",
                                         "count": 0,
                                         "published": "2022-12-03T04:43:59.693624Z",
                                         "visibility": "PUBLIC",
