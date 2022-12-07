@@ -298,7 +298,24 @@ To get list of objects that send to a author's inbox
 ```
 **POST** URL: /backendapi/authors/{author_id}/inbox
 
-send posts, comments, likes, friend request to inbox
+send friend request to inbox
 ```
+{
+    "type":"follow",
+    "object":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e"
+}
+   
+```
+**POST** URL: /backendapi/authors/{author_id}/inbox/like
+
+send post like or comment like
+```
+{
+    "at_context":"https://www.w3.org/ns/activitystreams",
+    "summary" : "Lara Croft Likes your post",
+    "author":"38ad7de4-543c-422d-9a68-16fd32e1d9f7",
+    "post":"7ca78c1f-4cda-4631-9401-0b37cfb2b23a",
+    "object":"/authors/38ad7de4-543c-422d-9a68-16fd32e1d9f7/posts/7ca78c1f-4cda-4631-9401-0b37cfb2b23a"
+}
    
 ```
