@@ -11,6 +11,15 @@ Welcome to the cmput404-Group-Project wiki!
 
 Backend : https://cmput404team18-backend.herokuapp.com
 
+## Node Credentials
+Node credentials with Basic Authentication need to be actived by admin before connection
+
+Username:t18user1
+
+Password:Password123!
+
+host: https://www.exampleEndpoint.com/service
+
 ## Authentication (local)
 
 **POST** URL: /backendapi/auth/register/
